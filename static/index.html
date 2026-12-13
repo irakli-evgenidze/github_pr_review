@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An explainable queue for reviewing GitHub pull requests">
+  <title>PR Review Queue</title>
+  <link rel="stylesheet" href="/app.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <div class="brand"><span class="brand-mark">RQ</span><span>PR Review Queue <small>prototype</small></span></div>
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Plan your code reviews</p>
+          <h1>Know which pull request to review first</h1>
+          <p class="lead">See review readiness, shared files, and the reasons behind each priority in one place. Review and merge stay in GitHub.</p>
+        </div>
+        <aside class="formula-card" aria-label="Priority formula">
+          <span class="formula-label">Priority model</span>
+          <strong>P = 100 × (0.35U + 0.25O + 0.20A + 0.20C)</strong>
+          <p>U — urgency label · O — shared files · A — waiting time · C — critical path</p>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="control-panel" aria-label="Choose data source">
+      <div class="control-intro">
+        <h2>Choose your data</h2>
+        <p>The demo covers the main review scenarios. For a public GitHub project, enter <code>owner/repo</code>.</p>
+      </div>
+      <form id="repo-form" class="repo-form">
+        <label for="repo">GitHub repository</label>
+        <div class="input-row">
+          <input id="repo" name="repo" value="fastapi/fastapi" autocomplete="off" spellcheck="false" required pattern="[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+">
+          <select id="limit" name="limit" aria-label="Number of pull requests">
+            <option value="5">5 PR</option>
+            <option value="8" selected>8 PR</option>
+            <option value="10">10 PR</option>
+          </select>
+          <button type="submit" class="primary" id="load-github">Load from GitHub</button>
+        </div>
+      </form>
+      <div class="demo-row"><button type="button" id="load-demo" class="text-button">Show sample demo</button><span id="source-note">Loading data…</span></div>
+    </section>
+
+    <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+    <section class="overview" aria-label="Review status summary">
+      <div class="stat"><span>Ready for review</span><strong id="count-ready">—</strong><small>Ranked by priority</small></div>
+      <div class="stat"><span>Waiting for CI</span><strong id="count-waiting">—</strong><small>Checks in progress</small></div>
+      <div class="stat"><span>Needs action</span><strong id="count-blocked">—</strong><small>Conflict or failed CI</small></div>
+      <div class="stat"><span>Draft</span><strong id="count-draft">—</strong><small>Still in progress</small></div>
+    </section>
+
+    <section class="section-block" aria-labelledby="ready-title">
+      <div class="section-heading"><div><p class="section-kicker">Review queue</p><h2 id="ready-title">Ready for review</h2></div><p>The score indicates review priority, not code quality.</p></div>
+      <div class="table-wrap"><table><thead><tr><th>Rank</th><th>Pull request</th><th>Score</th><th>Reasons and overlap</th></tr></thead><tbody id="ready-body"></tbody></table></div>
+    </section>
+
+    <section class="section-block" aria-labelledby="other-title">
+      <div class="section-heading"><div><p class="section-kicker">Outside the queue</p><h2 id="other-title">Waiting and blocked</h2></div><p>These changes remain visible but are not ranked with ready PRs.</p></div>
+      <div id="other-list" class="other-list"></div>
+    </section>
+
+    <section class="method-note" aria-labelledby="method-title">
+      <h2 id="method-title">How the ranking works</h2>
+      <div class="method-grid">
+        <p><strong>Readiness comes first.</strong> Drafts, failed checks, and pending checks are grouped separately. Unknown GitHub mergeability is shown as a warning.</p>
+        <p><strong>Files are compared within the same target branch.</strong> A shared file suggests possible interaction; it does not prove a merge conflict.</p>
+        <p><strong>The weights are initial assumptions.</strong> Each component uses a 0–1 scale. Teams can change critical paths and priority labels.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">Individual bachelor project prototype · Read-only GitHub API access</div></footer>
+</body>
+</html>

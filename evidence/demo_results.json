@@ -1,0 +1,371 @@
+{
+  "repo": "demo/review-queue",
+  "source": "demo",
+  "generated_at": "2026-12-10T12:00:00+00:00",
+  "rules": {
+    "high_labels": [
+      "urgent",
+      "priority:high",
+      "p0",
+      "p1"
+    ],
+    "medium_labels": [
+      "priority:medium",
+      "p2"
+    ],
+    "critical_paths": [
+      "src/auth/*",
+      "src/payments/*",
+      "db/migrations/*",
+      ".github/workflows/*"
+    ],
+    "weights": {
+      "urgency": 0.35,
+      "overlap": 0.25,
+      "age": 0.2,
+      "critical": 0.2
+    },
+    "age_cap_days": 7
+  },
+  "counts": {
+    "ready": 6,
+    "waiting": 0,
+    "blocked": 2,
+    "draft": 1
+  },
+  "rows": [
+    {
+      "number": 101,
+      "title": "Fix session refresh after token expiry",
+      "url": "https://github.com/demo/review-queue/pull/101",
+      "author": "ana",
+      "base_ref": "main",
+      "created_at": "2026-12-05T12:00:00Z",
+      "draft": false,
+      "checks": "success",
+      "mergeable": true,
+      "labels": [
+        "priority:high"
+      ],
+      "files": [
+        "src/auth/session.py",
+        "tests/auth/test_session.py"
+      ],
+      "files_complete": true,
+      "overlap": [
+        {
+          "number": 106,
+          "files": [
+            "src/auth/session.py"
+          ]
+        }
+      ],
+      "state": "ready",
+      "state_label": "Ready for review",
+      "score": 78.9,
+      "components": {
+        "U": 1.0,
+        "O": 0.5,
+        "A": 0.571,
+        "C": 1.0
+      },
+      "waiting_days": 4.0,
+      "reasons": [
+        "Review can begin",
+        "High-priority label: priority:high",
+        "Shared files with PR #106",
+        "Waiting for review for about 4.0 days",
+        "Critical path: src/auth/session.py"
+      ]
+    },
+    {
+      "number": 105,
+      "title": "Harden payment authorization checks",
+      "url": "https://github.com/demo/review-queue/pull/105",
+      "author": "mari",
+      "base_ref": "main",
+      "created_at": "2026-12-02T12:00:00Z",
+      "draft": false,
+      "checks": "success",
+      "mergeable": true,
+      "labels": [
+        "priority:medium"
+      ],
+      "files": [
+        "src/payments/authorization.py",
+        "tests/payments/test_authorization.py"
+      ],
+      "files_complete": true,
+      "overlap": [],
+      "state": "ready",
+      "state_label": "Ready for review",
+      "score": 57.5,
+      "components": {
+        "U": 0.5,
+        "O": 0.0,
+        "A": 1.0,
+        "C": 1.0
+      },
+      "waiting_days": 7.0,
+      "reasons": [
+        "Review can begin",
+        "Medium-priority label: priority:medium",
+        "Waiting for review for about 7.0 days",
+        "Critical path: src/payments/authorization.py"
+      ]
+    },
+    {
+      "number": 107,
+      "title": "Clean up customer migration names",
+      "url": "https://github.com/demo/review-queue/pull/107",
+      "author": "tako",
+      "base_ref": "main",
+      "created_at": "2026-12-06T12:00:00Z",
+      "draft": false,
+      "checks": "success",
+      "mergeable": true,
+      "labels": [],
+      "files": [
+        "db/migrations/001_customer.sql"
+      ],
+      "files_complete": true,
+      "overlap": [
+        {
+          "number": 103,
+          "files": [
+            "db/migrations/001_customer.sql"
+          ]
+        }
+      ],
+      "state": "ready",
+      "state_label": "Ready for review",
+      "score": 53.6,
+      "components": {
+        "U": 0.0,
+        "O": 1.0,
+        "A": 0.429,
+        "C": 1.0
+      },
+      "waiting_days": 3.0,
+      "reasons": [
+        "Review can begin",
+        "Shared files with PR #103",
+        "Waiting for review for about 3.0 days",
+        "Critical path: db/migrations/001_customer.sql"
+      ]
+    },
+    {
+      "number": 106,
+      "title": "Refactor session storage",
+      "url": "https://github.com/demo/review-queue/pull/106",
+      "author": "levan",
+      "base_ref": "main",
+      "created_at": "2026-12-07T12:00:00Z",
+      "draft": false,
+      "checks": "success",
+      "mergeable": true,
+      "labels": [],
+      "files": [
+        "src/auth/session.py",
+        "src/auth/store.py"
+      ],
+      "files_complete": true,
+      "overlap": [
+        {
+          "number": 101,
+          "files": [
+            "src/auth/session.py"
+          ]
+        }
+      ],
+      "state": "ready",
+      "state_label": "Ready for review",
+      "score": 38.2,
+      "components": {
+        "U": 0.0,
+        "O": 0.5,
+        "A": 0.286,
+        "C": 1.0
+      },
+      "waiting_days": 2.0,
+      "reasons": [
+        "Review can begin",
+        "Shared files with PR #101",
+        "Waiting for review for about 2.0 days",
+        "Critical path: src/auth/session.py"
+      ]
+    },
+    {
+      "number": 108,
+      "title": "Document onboarding commands",
+      "url": "https://github.com/demo/review-queue/pull/108",
+      "author": "sandro",
+      "base_ref": "main",
+      "created_at": "2026-12-01T12:00:00Z",
+      "draft": false,
+      "checks": "none",
+      "mergeable": true,
+      "labels": [],
+      "files": [
+        "docs/onboarding.md"
+      ],
+      "files_complete": true,
+      "overlap": [],
+      "state": "ready",
+      "state_label": "Ready for review",
+      "score": 20.0,
+      "components": {
+        "U": 0.0,
+        "O": 0.0,
+        "A": 1.0,
+        "C": 0.0
+      },
+      "waiting_days": 9.0,
+      "reasons": [
+        "Review can begin",
+        "Waiting for review for about 9.0 days",
+        "No CI result is visible; verify manually"
+      ]
+    },
+    {
+      "number": 102,
+      "title": "Update button labels on settings page",
+      "url": "https://github.com/demo/review-queue/pull/102",
+      "author": "irakli",
+      "base_ref": "main",
+      "created_at": "2026-12-09T12:00:00Z",
+      "draft": false,
+      "checks": "success",
+      "mergeable": true,
+      "labels": [],
+      "files": [
+        "web/settings.css",
+        "web/settings.html"
+      ],
+      "files_complete": true,
+      "overlap": [],
+      "state": "ready",
+      "state_label": "Ready for review",
+      "score": 2.9,
+      "components": {
+        "U": 0.0,
+        "O": 0.0,
+        "A": 0.143,
+        "C": 0.0
+      },
+      "waiting_days": 1.0,
+      "reasons": [
+        "Review can begin",
+        "Waiting for review for about 1.0 days"
+      ]
+    },
+    {
+      "number": 103,
+      "title": "Add customer billing migration",
+      "url": "https://github.com/demo/review-queue/pull/103",
+      "author": "nino",
+      "base_ref": "main",
+      "created_at": "2026-12-04T12:00:00Z",
+      "draft": false,
+      "checks": "failure",
+      "mergeable": true,
+      "labels": [
+        "urgent"
+      ],
+      "files": [
+        "db/migrations/001_customer.sql",
+        "src/payments/customer.py"
+      ],
+      "files_complete": true,
+      "overlap": [
+        {
+          "number": 107,
+          "files": [
+            "db/migrations/001_customer.sql"
+          ]
+        }
+      ],
+      "state": "blocked",
+      "state_label": "Needs action",
+      "score": null,
+      "components": {
+        "U": 1.0,
+        "O": 0.5,
+        "A": 0.714,
+        "C": 1.0
+      },
+      "waiting_days": 5.0,
+      "reasons": [
+        "CI checks failed",
+        "High-priority label: urgent",
+        "Shared files with PR #107",
+        "Critical path: db/migrations/001_customer.sql"
+      ]
+    },
+    {
+      "number": 109,
+      "title": "Fix release workflow permissions",
+      "url": "https://github.com/demo/review-queue/pull/109",
+      "author": "elene",
+      "base_ref": "release",
+      "created_at": "2026-12-05T12:00:00Z",
+      "draft": false,
+      "checks": "success",
+      "mergeable": false,
+      "labels": [
+        "priority:high"
+      ],
+      "files": [
+        ".github/workflows/release.yml"
+      ],
+      "files_complete": true,
+      "overlap": [],
+      "state": "blocked",
+      "state_label": "Needs action",
+      "score": null,
+      "components": {
+        "U": 1.0,
+        "O": 0.0,
+        "A": 0.571,
+        "C": 1.0
+      },
+      "waiting_days": 4.0,
+      "reasons": [
+        "GitHub currently reports this pull request as unmergeable",
+        "High-priority label: priority:high",
+        "Critical path: .github/workflows/release.yml"
+      ]
+    },
+    {
+      "number": 104,
+      "title": "Prototype new audit event format",
+      "url": "https://github.com/demo/review-queue/pull/104",
+      "author": "giorgi",
+      "base_ref": "main",
+      "created_at": "2026-12-03T12:00:00Z",
+      "draft": true,
+      "checks": "pending",
+      "mergeable": null,
+      "labels": [],
+      "files": [
+        "src/audit/events.py"
+      ],
+      "files_complete": true,
+      "overlap": [],
+      "state": "draft",
+      "state_label": "Draft",
+      "score": null,
+      "components": {
+        "U": 0.0,
+        "O": 0.0,
+        "A": 1.0,
+        "C": 0.0
+      },
+      "waiting_days": 7.0,
+      "reasons": [
+        "The author marked this pull request as a draft",
+        "Mergeability is not yet known"
+      ]
+    }
+  ]
+}
